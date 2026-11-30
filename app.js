@@ -2,7 +2,7 @@
   'use strict';
   const L = window.WL;
   const KEY = 'workout-app.v1';
-  const APP_VERSION = '15';
+  const APP_VERSION = '16';
   const app = document.getElementById('app');
 
   // ---------- Google Sheets sync ----------
@@ -45,8 +45,8 @@
   let db = load();
   if (db.plan === L.DEFAULT_PLAN) db.plan = L.DEFAULT_PLAN.map((p) => ({ ...p }));
   if (L.migrateNames(db)) save();
-  // Data fix (Nick, 2026-11-20): three Hammer Press sets were recorded on Wed 18.11 under «Пн» by mistake.
-  { const n = db.sets.length; db.sets = db.sets.filter((x) => !(x.date === '2026-11-18' && x.ex === 'Hammer Press' && x.slot === 'Пн')); if (db.sets.length !== n) save(); }
+  // Data fix (Nick, 2026-11-20): three Hammer Press (now Supine Press, renamed above) sets were recorded on Wed 18.11 under «Пн» by mistake.
+  { const n = db.sets.length; db.sets = db.sets.filter((x) => !(x.date === '2026-11-18' && (x.ex === 'Supine Press' || x.ex === 'Hammer Press') && x.slot === 'Пн')); if (db.sets.length !== n) save(); }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(db)); }
     catch (e) { alert('Не удалось сохранить: ' + e.message); }
@@ -170,17 +170,27 @@
         if (todaySess && prevMax && todaySess.topWeight > prevMax) badge = '<span class="badge gold">Рекорд веса</span>';
         else if (todaySess && todaySess.allTop) badge = '<span class="badge lime">Верх диапазона</span>';
         const hint = todaySess && todaySess.allTop ? '<div class="hint lime">в следующий раз: ' + fmt(L.suggestWeight(todaySess.topWeight)) + ' кг?</div>' : '';
-        h += '<button type="button" class="row done" data-act="open" data-ex="' + esc(p.name) + '"><span class="tick">' + icon.check + '</span><span class="grow"><span class="name">' + esc(p.name) + '</span><span class="sub">' + esc(setsText(done.map((s) => [s.w, s.r]))) + '</span>' + hint + '</span>' + badge + '</button>';
+        h += '<button type="button" class="row done" data-act="open" data-ex="' + esc(p.name) + '"><span class="tick">' + icon.check + '</span>' + picto(p.name) + '<span class="grow"><span class="name">' + esc(p.name) + '</span><span class="sub">' + esc(setsText(done.map((s) => [s.w, s.r]))) + '</span>' + hint + '</span>' + badge + '</button>';
       } else {
         const sub = tg ? 'прошлый раз ' + setsText(tg.last.list) : 'ещё нет записей';
         const right = done.length ? done.length + ' из ' + n : tg ? targetText(tg) : '';
-        h += '<button type="button" class="row" data-act="open" data-ex="' + esc(p.name) + '"><span class="grow"><span class="name">' + esc(p.name) + '</span><span class="sub">' + esc(sub) + '</span></span><span class="right">' + esc(right) + '</span></button>';
+        h += '<button type="button" class="row" data-act="open" data-ex="' + esc(p.name) + '">' + picto(p.name) + '<span class="grow"><span class="name">' + esc(p.name) + '</span><span class="sub">' + esc(sub) + '</span></span><span class="right">' + esc(right) + '</span></button>';
       }
     });
     if (db.sets.some((s) => s.date === t)) h += '<button type="button" class="btn ghost" data-act="finish">Завершить тренировку</button>';
     h += '</main>';
     return h;
   }
+
+  // Exercise pictograms (as on the gym machine label). Keyed by exercise name.
+  const PICTO = {
+    'Supine Press': '<svg aria-hidden="true" viewBox="0 0 64 40" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+      + '<g stroke="var(--muted)" stroke-width="2.6"><path d="M12 30h30M16 30v7M38 30v7"/><path d="M55 37V29M49 37h12"/><path d="M28 7h13l14 22"/></g>'
+      + '<circle cx="48" cy="18" r="6.5" stroke="var(--muted)" stroke-width="2.6"/><circle cx="48" cy="18" r="1.8" fill="var(--muted)"/>'
+      + '<g stroke="var(--lime)" stroke-width="3.8"><path d="M20 26h15"/><path d="M20 26l-9-7-3 17"/><path d="M34 25V8"/></g>'
+      + '<circle cx="40.5" cy="24" r="4" fill="var(--lime)"/></svg>'
+  };
+  const picto = (name, cls) => PICTO[name] ? '<span class="picto' + (cls ? ' ' + cls : '') + '">' + PICTO[name] + '</span>' : '';
 
   const SLOT_OFFSET = { 'Пн': 0, 'Ср': 2, 'Пт': 4 };
 
@@ -264,7 +274,7 @@
 
   function activeCard(p, tg, done, n) {
     let h = '<section class="card active" aria-label="' + esc(p.name) + '">';
-    h += '<div class="between"><h2>' + esc(p.name) + '</h2><span class="muted sm">' + (done.length < n ? 'подход ' + (done.length + 1) + ' из ' + n : 'подходов: ' + done.length) + '</span></div>';
+    h += '<div class="between"><div class="row-h">' + picto(p.name, 'lg') + '<h2>' + esc(p.name) + '</h2></div><span class="muted sm">' + (done.length < n ? 'подход ' + (done.length + 1) + ' из ' + n : 'подходов: ' + done.length) + '</span></div>';
     if (tg) {
       h += '<div class="two"><div><div class="lbl">Прошлый раз · ' + esc(dShort(tg.last.date)) + '</div><div class="val">' + esc(setsText(tg.last.list)) + '</div></div>';
       if (tg.kind === 'add') h += '<div><div class="lbl">Цель сегодня</div><div class="val lime">Добавить вес</div><button type="button" class="chip lime" data-act="usew" data-w="' + tg.suggest + '">' + fmt(tg.suggest) + ' кг?</button></div></div>';
