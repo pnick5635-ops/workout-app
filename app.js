@@ -2,7 +2,7 @@
   'use strict';
   const L = window.WL;
   const KEY = 'workout-app.v1';
-  const APP_VERSION = '18';
+  const APP_VERSION = '19';
   const app = document.getElementById('app');
 
   // ---------- Google Sheets sync ----------
@@ -184,7 +184,7 @@
     return h;
   }
 
-  // Exercise pictures: Matrix product renders (matrixfitness.com); Deadlift and Face Pull are photos Nick supplied. Keyed by exercise name.
+  // Exercise pictures: Matrix product renders (matrixfitness.com); Deadlift, Face Pull and all Friday exercises are photos Nick supplied. Keyed by exercise name.
   const PICTO = {
     'Supine Press': 'img/supine-press.jpg',
     'Seated Row': 'img/seated-row.jpg',
@@ -196,6 +196,11 @@
     'Leg Curl': 'img/leg-curl.jpg',
     'Rear Delt Machine': 'img/rear-delt.jpg',
     'Face Pull': 'img/face-pull.jpg',
+    'Dumbbell Bench Press': 'img/dumbbell-bench.jpg',
+    'Incline Dumbbell Row': 'img/incline-row.jpg',
+    'Bulgarian Split Squat': 'img/split-squat.jpg',
+    'Chest Fly Machine': 'img/chest-fly.jpg',
+    'Triceps Rope Extension': 'img/triceps.jpg',
     'Calf Raise': 'img/leg-press.jpg' // Nick does calf raises on the Leg Press
   };
   const picto = (name, cls) => PICTO[name] ? '<img class="picto' + (cls ? ' ' + cls : '') + '" src="' + PICTO[name] + '" alt="" aria-hidden="true">' : '';
