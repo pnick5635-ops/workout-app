@@ -8,7 +8,7 @@
   const dayOf = (iso) => DAYS[(parseIso(iso).getDay() + 6) % 7];
 
   const DEFAULT_PLAN = [
-    { name: 'Hammer Press', day: 'Пн', scheme: '3×5–8', top: 8 },
+    { name: 'Supine Press', day: 'Пн', scheme: '3×5–8', top: 8 },
     { name: 'Single-Arm Lever Row', day: 'Пн', scheme: '3×5–8', top: 8 },
     { name: 'Leg Press', day: 'Пн', scheme: '3×5–8', top: 8 },
     { name: 'Lateral Raise', day: 'Пн', scheme: '2×8–15', top: 15 },
@@ -26,7 +26,7 @@
     { name: 'Face Pull', day: 'Ср/Пт', scheme: '2×12–15', top: 15 }
   ];
 
-  // Old Russian names (sheet «Журнал», data saved before v6) → English names.
+  // Old names (sheet «Журнал», data saved before v6/v16) → current names.
   const RENAMES = {
     'Рычажная тяга на одну руку': 'Single-Arm Lever Row',
     'Подъём штанги на бицепс': 'Barbell Curl',
@@ -34,7 +34,9 @@
     'Становая тяга': 'Deadlift',
     'Сгибание голени': 'Leg Curl',
     'Жим гантелей лёжа': 'Dumbbell Bench Press',
-    'Болгарский присед': 'Bulgarian Split Squat'
+    'Болгарский присед': 'Bulgarian Split Squat',
+    // Renamed by Nick 2026-11-30 (name on the gym machine).
+    'Hammer Press': 'Supine Press'
   };
   const exName = (n) => RENAMES[n] || n;
   // Renames exercises in saved sets/plan; returns true if anything changed.
