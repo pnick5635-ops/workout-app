@@ -2,7 +2,7 @@
   'use strict';
   const L = window.WL;
   const KEY = 'workout-app.v1';
-  const APP_VERSION = '17';
+  const APP_VERSION = '18';
   const app = document.getElementById('app');
 
   // ---------- Google Sheets sync ----------
@@ -184,13 +184,18 @@
     return h;
   }
 
-  // Exercise pictures: product renders of the gym's Matrix Magnum machines (matrixfitness.com). Keyed by exercise name.
+  // Exercise pictures: Matrix product renders (matrixfitness.com); Deadlift and Face Pull are photos Nick supplied. Keyed by exercise name.
   const PICTO = {
     'Supine Press': 'img/supine-press.jpg',
     'Seated Row': 'img/seated-row.jpg',
     'Leg Press': 'img/leg-press.jpg',
     'Lateral Raise': 'img/lateral-raise.jpg',
     'Barbell Curl': 'img/barbell-curl.jpg',
+    'Deadlift': 'img/deadlift.jpg',
+    'Lat Pulldown': 'img/lat-pulldown.jpg',
+    'Leg Curl': 'img/leg-curl.jpg',
+    'Rear Delt Machine': 'img/rear-delt.jpg',
+    'Face Pull': 'img/face-pull.jpg',
     'Calf Raise': 'img/leg-press.jpg' // Nick does calf raises on the Leg Press
   };
   const picto = (name, cls) => PICTO[name] ? '<img class="picto' + (cls ? ' ' + cls : '') + '" src="' + PICTO[name] + '" alt="" aria-hidden="true">' : '';
