@@ -1,6 +1,6 @@
 // Offline cache. Bump VERSION on every release so phones pick up new files.
-const VERSION = 'v16';
-const FILES = ['./', 'index.html', 'app.css', 'logic.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'v17';
+const FILES = ['./', 'index.html', 'app.css', 'logic.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'img/supine-press.jpg', 'img/seated-row.jpg', 'img/barbell-curl.jpg', 'img/leg-press.jpg', 'img/lateral-raise.jpg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

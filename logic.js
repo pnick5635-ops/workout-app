@@ -9,11 +9,11 @@
 
   const DEFAULT_PLAN = [
     { name: 'Supine Press', day: 'Пн', scheme: '3×5–8', top: 8 },
-    { name: 'Single-Arm Lever Row', day: 'Пн', scheme: '3×5–8', top: 8 },
+    { name: 'Seated Row', day: 'Пн', scheme: '3×5–8', top: 8 },
     { name: 'Leg Press', day: 'Пн', scheme: '3×5–8', top: 8 },
     { name: 'Lateral Raise', day: 'Пн', scheme: '2×8–15', top: 15 },
     { name: 'Barbell Curl', day: 'Пн', scheme: '3×8–12', top: 12 },
-    { name: 'Calf Raise', day: 'Пн', scheme: '2×8–15', top: 15 },
+    { name: 'Calf Raise', day: 'Пн', scheme: '3×8–15', top: 15 },
     { name: 'Deadlift', day: 'Ср', scheme: '3×5', top: 5 },
     { name: 'Lat Pulldown', day: 'Ср', scheme: '3×5–8', top: 8 },
     { name: 'Leg Curl', day: 'Ср', scheme: '3×8–15', top: 15 },
@@ -28,7 +28,7 @@
 
   // Old names (sheet «Журнал», data saved before v6/v16) → current names.
   const RENAMES = {
-    'Рычажная тяга на одну руку': 'Single-Arm Lever Row',
+    'Рычажная тяга на одну руку': 'Seated Row',
     'Подъём штанги на бицепс': 'Barbell Curl',
     'Икры на платформе': 'Calf Raise',
     'Становая тяга': 'Deadlift',
@@ -36,7 +36,9 @@
     'Жим гантелей лёжа': 'Dumbbell Bench Press',
     'Болгарский присед': 'Bulgarian Split Squat',
     // Renamed by Nick 2026-11-30 (name on the gym machine).
-    'Hammer Press': 'Supine Press'
+    'Hammer Press': 'Supine Press',
+    // Renamed by Nick 2026-11-30 (Matrix Magnum MG-PL34 Seated Row).
+    'Single-Arm Lever Row': 'Seated Row'
   };
   const exName = (n) => RENAMES[n] || n;
   // Renames exercises in saved sets/plan; returns true if anything changed.

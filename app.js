@@ -2,7 +2,7 @@
   'use strict';
   const L = window.WL;
   const KEY = 'workout-app.v1';
-  const APP_VERSION = '16';
+  const APP_VERSION = '17';
   const app = document.getElementById('app');
 
   // ---------- Google Sheets sync ----------
@@ -45,6 +45,8 @@
   let db = load();
   if (db.plan === L.DEFAULT_PLAN) db.plan = L.DEFAULT_PLAN.map((p) => ({ ...p }));
   if (L.migrateNames(db)) save();
+  // Plan fix (Nick, 2026-11-30): Calf Raise is always 3 sets, like Leg Press.
+  { const p = db.plan.find((x) => x.name === 'Calf Raise'); if (p && p.scheme === '2×8–15') { p.scheme = '3×8–15'; save(); } }
   // Data fix (Nick, 2026-11-20): three Hammer Press (now Supine Press, renamed above) sets were recorded on Wed 18.11 under «Пн» by mistake.
   { const n = db.sets.length; db.sets = db.sets.filter((x) => !(x.date === '2026-11-18' && (x.ex === 'Supine Press' || x.ex === 'Hammer Press') && x.slot === 'Пн')); if (db.sets.length !== n) save(); }
   function save() {
@@ -182,15 +184,16 @@
     return h;
   }
 
-  // Exercise pictograms (as on the gym machine label). Keyed by exercise name.
+  // Exercise pictures: product renders of the gym's Matrix Magnum machines (matrixfitness.com). Keyed by exercise name.
   const PICTO = {
-    'Supine Press': '<svg aria-hidden="true" viewBox="0 0 64 40" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-      + '<g stroke="var(--muted)" stroke-width="2.6"><path d="M12 30h30M16 30v7M38 30v7"/><path d="M55 37V29M49 37h12"/><path d="M28 7h13l14 22"/></g>'
-      + '<circle cx="48" cy="18" r="6.5" stroke="var(--muted)" stroke-width="2.6"/><circle cx="48" cy="18" r="1.8" fill="var(--muted)"/>'
-      + '<g stroke="var(--lime)" stroke-width="3.8"><path d="M20 26h15"/><path d="M20 26l-9-7-3 17"/><path d="M34 25V8"/></g>'
-      + '<circle cx="40.5" cy="24" r="4" fill="var(--lime)"/></svg>'
+    'Supine Press': 'img/supine-press.jpg',
+    'Seated Row': 'img/seated-row.jpg',
+    'Leg Press': 'img/leg-press.jpg',
+    'Lateral Raise': 'img/lateral-raise.jpg',
+    'Barbell Curl': 'img/barbell-curl.jpg',
+    'Calf Raise': 'img/leg-press.jpg' // Nick does calf raises on the Leg Press
   };
-  const picto = (name, cls) => PICTO[name] ? '<span class="picto' + (cls ? ' ' + cls : '') + '">' + PICTO[name] + '</span>' : '';
+  const picto = (name, cls) => PICTO[name] ? '<img class="picto' + (cls ? ' ' + cls : '') + '" src="' + PICTO[name] + '" alt="" aria-hidden="true">' : '';
 
   const SLOT_OFFSET = { 'Пн': 0, 'Ср': 2, 'Пт': 4 };
 
